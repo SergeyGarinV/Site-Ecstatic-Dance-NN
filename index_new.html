@@ -487,6 +487,74 @@ p + p {
 }
 
 /* ============================================================
+   КНОПКИ «КУПИТЬ БИЛЕТ» — SHINE SWEEP
+   Стиль адаптирован из референса: убрана строка body {display:grid},
+   шрифты приведены к переменным проекта.
+   ============================================================ */
+
+.btn.shine-btn,
+.mobile-cta a.shine-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 44px;
+
+  /* Шрифт и текст */
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #0b0b14;
+
+  /* Заливка и форма */
+  background: linear-gradient(110deg, #daa520, #e07b39);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(218, 165, 32, .35);
+
+  /* Плавность */
+  transition: transform .25s var(--ease);
+}
+
+/* Блик: узкая полоса, уходящая за пределы кнопки */
+.btn.shine-btn::after,
+.mobile-cta a.shine-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .7), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none; /* клик проходит сквозь блик */
+}
+
+/* Анимация блика при наведении */
+.btn.shine-btn:hover::after,
+.mobile-cta a.shine-btn:hover::after {
+  animation: shineSweep .8s ease;
+}
+
+/* Подъём кнопки при наведении */
+.btn.shine-btn:hover,
+.mobile-cta a.shine-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Фокус для клавиатуры (доступность) */
+.btn.shine-btn:focus-visible,
+.mobile-cta a.shine-btn:focus-visible {
+  outline: 3px solid #0b0b14;
+  outline-offset: 4px;
+}
+
+@keyframes shineSweep {
+  to { left: 140%; }
+}
+
+/* ============================================================
    ДЕЙСТВИЯ НА ПЕРВОМ ЭКРАНЕ
    ============================================================ */
 
@@ -2266,10 +2334,6 @@ p + p {
 .accordion-panel__inner{padding:8px 0 18px}.faq__a{margin-top:12px}
 .voice__trigger{font-family:var(--font-head);font-size:16px;letter-spacing:.12em;text-transform:uppercase}
 .voice__text{margin-top:0}.voice__text+.voice__text{margin-top:1.1em}
-.btn--primary{background:#C9E4A8;color:#1A1A2E;border-color:#C9E4A8;padding:19px 52px;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn--primary:hover{background:#D9E4A0;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
-.btn--primary:focus-visible{outline:3px solid currentColor;outline-offset:4px}.btn--primary:active{transform:translateY(0) scale(.98)}
-.hero__actions .btn,.price-section .btn,.event__cta .btn,.cta .btn{background:#C9E4A8;color:#1A1A2E;border-color:#C9E4A8;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .how__cta{display:flex;justify-content:flex-end;margin:28px 0 8px}
 .scenario{transition:transform .25s ease,box-shadow .25s ease}.scenario:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 16px 34px -18px rgba(0,0,0,.42)}
 @media(max-width:640px){.how__cta{justify-content:stretch}.how__cta .btn{width:100%;text-align:center}.btn--primary{min-height:52px;padding:16px 24px}.accordion-trigger{min-height:48px}}
@@ -2372,7 +2436,7 @@ p + p {
     data-ticket-link
     target="_blank"
     rel="noopener noreferrer"
-     class="btn">
+     class="btn shine-btn">
     Купить билет
   </a>
     </div>
@@ -2436,7 +2500,7 @@ p + p {
           <div><span>После повышения</span><strong id="price-next">—</strong></div>
         </div>
         <p id="price-timer-status" class="price-timer-status" hidden></p>
-        <a href="https://cbiletom.ru/poster/index.php?id=369500" data-ticket-link target="_blank" rel="noopener noreferrer" class="btn">Купить билет</a>
+        <a href="https://cbiletom.ru/poster/index.php?id=369500" data-ticket-link target="_blank" rel="noopener noreferrer" class="btn shine-btn">Купить билет</a>
       </div>
     </div>
   </div>
@@ -2749,7 +2813,7 @@ p + p {
   </div>
 
   <div class="how__cta reveal reveal-d3">
-    <a href="https://cbiletom.ru/poster/index.php?id=369500" data-ticket-link target="_blank" rel="noopener noreferrer" class="btn btn--primary">Купить</a>
+    <a href="https://cbiletom.ru/poster/index.php?id=369500" data-ticket-link target="_blank" rel="noopener noreferrer" class="btn btn--primary shine-btn">Купить</a>
   </div>
 
  <p style="margin-top: 1.4em; opacity: .85;">
@@ -3402,7 +3466,7 @@ p + p {
         data-ticket-link
         target="_blank"
         rel="noopener noreferrer"
-        class="btn"
+        class="btn shine-btn"
       >
         Купить билет
       </a>
@@ -3781,7 +3845,7 @@ p + p {
         data-ticket-link
         target="_blank"
         rel="noopener noreferrer"
-        class="btn"
+        class="btn shine-btn"
       >
         Купить билет
       </a>
@@ -3986,7 +4050,7 @@ p + p {
      ============================================================ -->
 
 <div
-  class="mobile-cta"
+  class="shine-btn"
   role="complementary"
   aria-label="Купить билет"
 >
@@ -4001,21 +4065,6 @@ p + p {
   </a>
 
 </div>
-
-<!-- cbiletom code start -->
-<script id="cb-js">
-  (function(d){
-    if (typeof d.CB == 'object') return;
-    var s = d.createElement('script');
-    s.type = 'text/javascript';
-    s.id = 'cb-controller';
-    s.async = 1;
-    s.src = 'https://cbiletom.ru/widget/1/assets/controller.js?itok=' + Math.round(1 * new Date() / 3600000);
-    s.onload = function() { new CB(d, { id: 15220, view: 1 }); };
-    d.querySelector('head').append(s);
-  })(document);
-</script>
-<!-- cbiletom code end -->
 
 <script>
 'use strict';
