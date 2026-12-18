@@ -2338,6 +2338,90 @@ p + p {
 .scenario{transition:transform .25s ease,box-shadow .25s ease}.scenario:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 16px 34px -18px rgba(0,0,0,.42)}
 @media(max-width:640px){.how__cta{justify-content:stretch}.how__cta .btn{width:100%;text-align:center}.btn--primary{min-height:52px;padding:16px 24px}.accordion-trigger{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.accordion-panel,.accordion-icon,.scenario,.btn--primary{transition:none!important}}
+
+/* ============================================================
+   КАРТОЧКИ — LIFT & GLOW
+   Секции «Зачем люди приходят» (.scenario)
+   и «Что можно забрать с собой» (.take-list span)
+   Референс адаптирован: убраны body{display:grid}, width:66%,
+   cursor:pointer; шрифт оставлен Jost (как в проекте).
+   ============================================================ */
+
+/* ---------- 1. Карточки «Зачем люди приходят» ---------- */
+
+.scenario {
+  padding: 32px;
+  border-radius: 18px;
+  background: #1a1a2e;
+  border: 1px solid rgba(199, 125, 255, .25);
+  color: #f2ede4;
+  box-shadow: none;
+  transition:
+    transform .35s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.scenario:hover {
+  transform: translateY(-10px);
+  border-color: rgba(199, 125, 255, .6);
+  box-shadow: 0 20px 50px -10px rgba(199, 125, 255, .5);
+}
+
+/* Заголовок и текст внутри — светлые, чтобы читались на тёмном */
+.scenario__title {
+  color: #f2ede4;
+  opacity: 1;
+}
+
+/* Акцентная черта под заголовком — фиолетовая, в тон рамке */
+.scenario__title::after {
+  background: rgba(199, 125, 255, .55);
+  opacity: 1;
+}
+
+.scenario__text {
+  color: #f2ede4;
+  opacity: .78;
+}
+
+/* ---------- 2. Плашки «Что можно забрать с собой» ---------- */
+
+.take-list span {
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: #1a1a2e;
+  border: 1px solid rgba(199, 125, 255, .25);
+  color: #f2ede4;
+  font-family: var(--font-head);
+  font-weight: 400;
+  letter-spacing: .12em;
+  box-shadow: none;
+  transition:
+    transform .35s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.take-list span:hover {
+  transform: translateY(-6px);
+  border-color: rgba(199, 125, 255, .6);
+  box-shadow: 0 20px 50px -10px rgba(199, 125, 255, .5);
+}
+
+/* ---------- 3. Мобильная адаптация ---------- */
+
+@media (max-width: 480px) {
+  .scenario {
+    padding: 24px 22px;
+  }
+
+  .take-list span {
+    padding: 14px 18px;
+    font-size: 11.5px;
+  }
+}
+
 </style>
 
 </head>
