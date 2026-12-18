@@ -4002,9 +4002,25 @@ p + p {
 
 </div>
 
-
+<!-- cbiletom code start -->
+<script id="cb-js">
+  (function(d){
+    if (typeof d.CB == 'object') return;
+    var s = d.createElement('script');
+    s.type = 'text/javascript';
+    s.id = 'cb-controller';
+    s.async = 1;
+    s.src = 'https://cbiletom.ru/widget/1/assets/controller.js?itok=' + Math.round(1 * new Date() / 3600000);
+    s.onload = function() { new CB(d, { id: 15220, view: 2 }); };
+    d.querySelector('head').append(s);
+  })(document);
+</script>
+<!-- cbiletom code end -->
+ 
 <script>
 'use strict';
+
+
 /* ============================================================
    ОТЛАДКА
    ============================================================ */
@@ -5510,6 +5526,9 @@ document.addEventListener('click', function (event) {
   panel.addEventListener('transitionend',function(e){if(e.propertyName!=='max-height')return;if(trigger.getAttribute('aria-expanded')==='false')panel.hidden=true;else panel.style.maxHeight=panel.scrollHeight+'px';});
  });
 })();
+
+
+
 </script>
 
 </body>
