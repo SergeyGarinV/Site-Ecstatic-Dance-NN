@@ -227,6 +227,28 @@
   --font-head: 'Jost', sans-serif;
   --font-body: 'Inter', sans-serif;
   --ease: cubic-bezier(.4, 0, .2, 1);
+
+  /* ============================================================
+     NEON — акцентное свечение (дополнение)
+     Базируется на --c-violet, добавлен --c-violet-2 (#9d4edd)
+     из референса — он заметно светлее, чем --c-violet-deep.
+     ============================================================ */
+  --c-violet-2: #9d4edd;
+
+  /* Мягкое свечение — рекомендуемый вариант для текста */
+  --glow-neon-soft:
+    0 0 4px rgba(255, 255, 255, .85),
+    0 0 14px var(--c-violet),
+    0 0 28px var(--c-violet-2);
+
+  /* Сильное свечение — как в референсе, для крупных заголовков */
+  --glow-neon-strong:
+    0 0 6px rgba(255, 255, 255, .9),
+    0 0 14px var(--c-violet),
+    0 0 28px var(--c-violet),
+    0 0 48px var(--c-violet-2),
+    0 0 80px var(--c-violet-2);
+
 }
 
 html {
@@ -687,6 +709,7 @@ p + p {
   font-size: clamp(34px, 7.5vw, 82px);
   line-height: 1.08;
   margin-bottom: 18px;
+  text-shadow: var(--glow-neon-soft);
 }
 
 .hero__subtitle {
@@ -783,6 +806,8 @@ p + p {
   line-height: 1;
   color: #F2EDE4;
   font-variant-numeric: tabular-nums;
+  text-shadow: var(--glow-neon-soft);
+  animation: neonFlicker 3.5s ease-in-out infinite;
 }
 
 .countdown__label {
@@ -2425,6 +2450,33 @@ p + p {
   }
 }
 
+/* ============================================================
+   NEON — утилиты
+   Применяй точечно. Не вешай на body или светлые секции.
+   ============================================================ */
+
+/* Мягкое свечение (рекомендуется) */
+.neon-soft {
+  color: var(--c-text-on-dark);
+  text-shadow: var(--glow-neon-soft);
+}
+
+/* Сильное свечение (как в референсе) */
+.neon-strong {
+  color: #FFFFFF;
+  text-shadow: var(--glow-neon-strong);
+}
+
+/* Пульсация — добавляй отдельно, чтобы не мерцало всё подряд */
+.neon-pulse {
+  animation: neonFlicker 3.5s ease-in-out infinite;
+}
+
+@keyframes neonFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: .82; }
+}
+
 </style>
 
 </head>
@@ -2606,7 +2658,7 @@ p + p {
 
   <div class="container">
 
-    <h2 class="title-en reveal">
+    <h2 class="title-en reveal neon-soft">
       Зачем люди приходят
     </h2>
 
