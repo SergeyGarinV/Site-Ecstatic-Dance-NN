@@ -2130,7 +2130,7 @@ p + p {
   right: 0;
   width: 58%;
   height: 100%;
-  object-position: center center;
+  object-position: 100% center;
   filter: saturate(.85);
 }
 
@@ -2265,7 +2265,7 @@ p + p {
   .hero__bg {
     width: 100%;
     opacity: .48;
-    object-position: 62% center;
+    object-position: 100% center;
   }
 
   .hero::before {
@@ -2478,7 +2478,14 @@ p + p {
   0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
   20%, 24%, 55% { opacity: .82; }
 }
-
+/* ============================================================
+   Секция «Движение» — на мобильном показываем ВЕРХ снимка
+   ============================================================ */
+@media (max-width: 900px) {
+  img[data-image="stages[2]"] {
+    object-position: center top;
+  }
+}
 </style>
 
 </head>
